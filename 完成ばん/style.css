@@ -1,0 +1,292 @@
+/* ===== 全体 ===== */
+body {
+  margin: 0;
+  font-family: "sicisui", sans-serif;
+  background-color: #fff;
+  position: relative;
+}
+html {
+  scroll-behavior: smooth;
+scroll-padding-bottom: 500px; /* 固定ナビなどの高さ分 */
+}
+
+/* ===== ヒーロー画像 ===== */
+.hero {
+  position: relative;
+  z-index: 10;
+}
+.hero img {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+/* ===== moreボタン ===== */
+.more {
+  display: inline-block;
+  font-weight: bold;
+  text-decoration: none;
+  color: #333;
+  font-size: clamp(20px, 4vw, 60px);
+  position: absolute;
+  bottom: 7%;
+  left: 60%;
+  transition: transform 1s ease;
+}
+.more:hover {
+  transform: translateX(20px);
+}
+
+/* ===== 縦書きテキスト ===== */
+.Logo, .Message, .Member, .about, .news1, .contact1 {
+  font-size: clamp(20px, 4vw, 60px);
+  color: #333;
+  writing-mode: sideways-lr;
+  position: absolute;
+}
+
+.Logo { top: 10%; left: 1%; }
+.Message { top: 60%; left: 1%; }
+.Member { top: 40%; left: 1%; }
+.about { bottom: 22%; left: 1%; }
+.news1 { left: 0%; top: 20%; }
+.contact1 { bottom: 10%; left: 1%; }
+
+/* ===== メニュー ===== */
+#menuToggle { display: none; }
+.menu-btn {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  z-index: 1001;
+  background: #333;
+  color: #fff;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 1.5rem;
+}
+.menu {
+  position: fixed;
+  top: 0;
+  right: 0;
+  height: 100vh;
+  width: 300px;
+  background: #edede2;
+  opacity: 0.95;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  font-size: 2rem;
+  transform: translateX(100%);
+  transition: transform 0.4s ease;
+  z-index: 1000;
+  
+}
+#menuToggle:checked ~ .menu { transform: translateX(0);
+ }
+.menu a {
+  color: #333;
+  text-decoration: none;
+  transition: color 0.3s;
+  
+}
+.menu a:hover { color: #f3981d; }
+
+/* ===== SNS & メール ===== */
+.sns-container {
+  position: absolute;
+  top: 6%;
+  right: 15px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  z-index: 1000;
+}
+.sns-container img {
+  width: 50px;
+  height: auto;
+  transition: transform 0.3s;
+  cursor: pointer;
+}
+.sns-container img:hover { transform: scale(1.1); }
+
+.email {
+  writing-mode: vertical-lr;
+  font-weight: bold;
+  border-right: 4px solid #edede2;
+  padding-right: 8px;
+  font-size: clamp(10px, 5vw, 20px);
+}
+
+/* ===== NEWS ===== */
+.news { margin: 50px 10%; position: relative; }
+.news-header { display: flex; align-items: center; margin-bottom: 30px; }
+.news-title {
+  background: #333;
+  color: #fff;
+  padding: 6px 16px;
+  font-weight: bold;
+  font-size: clamp(14px, 4vw, 24px);
+  border-radius: 2px;
+}
+.news-line { flex: 1; height: 4px; background: #333; margin: 0 12px; }
+.news-more {
+  color: #333;
+  font-weight: bold;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  font-size: clamp(14px, 4vw, 40px);
+}
+.news-more::after { content: "→"; margin-left: 4px; }
+.news-list { display: flex; flex-wrap: wrap; gap: 30px; }
+.news-item { flex: 1 1 220px; }
+.news-thumb { position: relative; width: 100%; aspect-ratio: 1/1; background: #ddd; }
+.corner { position: absolute; top: 0; left: 0; width: 40px; height: 12px; background: #f3981d; }
+.news-date { font-size: 0.9rem; color: #333; margin-top: 6px; }
+.news-text { font-size: 1.1rem; margin-top: 4px; font-weight: bold; }
+
+/* ===== お問い合わせボタン ===== */
+.contact-container {
+  position: relative;
+}
+.contact-btn {
+  display: block;
+  margin: 100px auto;
+  padding: 20px 40px;
+  font-size: clamp(20px, 6vw, 36px);
+  font-weight: bold;
+  color: #fff;
+  background: #f3981d;
+  text-decoration: none;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  text-align: center;
+  max-width: 400px;
+  width: fit-content;
+}
+.contact-btn:hover {
+  background: #edede2;
+  color: #f3981d;
+  transform: translateY(-2px);
+}
+
+/* ===== ナビバー ===== */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 40px;
+  background: #edede2;
+}
+.logo {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #333;
+  text-decoration: none;
+}
+.nav-links {
+  display: flex;
+  gap: 20px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.nav-links a {
+  text-decoration: none;
+  color: #555;
+  transition: color 0.3s ease;
+}
+.nav-links a:hover,
+.nav-links a.active { color: #f3981d; }
+
+/* ===== 問い合わせフォーム ===== */
+.contact-container1 {
+  max-width: 700px;
+  margin: 60px auto;
+  padding: 30px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+}
+.page-title { text-align: center; font-size: 2rem; margin-bottom: 10px; }
+.contact-lead { text-align: center; color: #666; margin-bottom: 30px; }
+.contact-form { display: flex; flex-direction: column; gap: 20px; }
+.contact-form label { font-weight: bold; margin-bottom: 5px; }
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 1rem;
+  transition: border-color 0.3s ease;
+}
+.contact-form input:focus,
+.contact-form textarea:focus {
+  border-color: #007BFF;
+  outline: none;
+}
+.btn-primary {
+  padding: 14px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  color: #fff;
+  background: #007BFF;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+.btn-primary:hover {
+  background: #0056b3;
+  transform: scale(1.02);
+}
+
+/* ===== フッター ===== */
+.site-footer {
+  background: #333;
+  color: #fff;
+  text-align: center;
+  padding: 50px 0;
+}
+.footer-logo { font-size: 18px; font-weight: bold; margin-bottom: 8px; }
+.footer-nav a { color: #ccc; margin: 0 8px; text-decoration: none; transition: color 0.3s; }
+.footer-nav a:hover { color: #fff; }
+.copy { color: #999; }
+
+/* ===== レスポンシブ ===== */
+@media (max-width: 768px) {
+  .news { margin: 40px 5%; }
+  .news-list { justify-content: center; }
+}
+
+/* ===== スライドショー ===== */
+#slideshow {
+  width: 100%;
+  height: 800px; /* 高さ固定 */
+  overflow: hidden;
+  position: absolute;
+  margin: 0 auto;
+  z-index: 5;
+  top:0%;
+}
+
+#slideshow img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  transition: opacity 1s ease-in-out;
+}
+
+#slideshow img.active {
+  opacity: 1;
+}

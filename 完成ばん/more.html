@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>一般社団法人たたた</title>
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Adobe Fonts -->
+  <script>
+    (function(d) {
+      var config = { kitId: 'yer8gar', scriptTimeout: 3000, async: true },
+      h = d.documentElement, t = setTimeout(function() {
+        h.className = h.className.replace(/\bwf-loading\b/g,"")+" wf-inactive";
+      }, config.scriptTimeout), tk = d.createElement("script"), f = false,
+      s = d.getElementsByTagName("script")[0], a;
+      h.className += " wf-loading";
+      tk.src = 'https://use.typekit.net/' + config.kitId + '.js';
+      tk.async = true;
+      tk.onload = tk.onreadystatechange = function() {
+        a = this.readyState;
+        if (f || (a && a !== "complete" && a !== "loaded")) return;
+        f = true; clearTimeout(t);
+        try { Typekit.load(config); } catch (e) {}
+      };
+      s.parentNode.insertBefore(tk, s);
+    })(document);
+  </script>
+</head>
+<body>
+
+  <!-- ===== ヒーロー画像 ===== -->
+  <a id="home"></a>
+  <div class="hero">
+    <img src="img/パターン５.png" alt="全体図">
+  </div>
+
+  <!-- ===== メニュー トグル ===== -->
+  <input type="checkbox" id="menuToggle">
+  <label for="menuToggle" class="menu-btn">☰</label>
+
+  <nav class="menu">
+    <a href="#Logo">Logo</a>
+    <a href="#Member">Member</a>
+    <a href="#Message">Message</a>
+  </nav>
+
+  <!-- ===== SNS & メール ===== -->
+  <div class="sns-container">
+    <a href="https://www.instagram.com/tatata.yth" target="_blank">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/a/a5/Instagram_icon.png" alt="Instagram">
+    </a>
+    <a href="https://line.me/" target="_blank">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/4/41/LINE_logo.svg" alt="LINE">
+    </a>
+    <div class="email">tatata.yth@gmail.com</div>
+  </div>
+
+  <!-- ===== 縦書きテキスト ===== -->
+  <div id="Logo" class="Logo">Logo</div>
+  <div id="Message" class="Message">Message</div>
+  <div id="Member" class="Member">Member</div>
+
+  <!-- ===== フッター ===== -->
+  <footer class="site-footer">
+    <p class="footer-logo">MyWebsite</p>
+    <nav class="footer-nav">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#news">News</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <p class="copy">&copy; 2025 MyWebsite. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>
+
